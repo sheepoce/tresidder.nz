@@ -134,8 +134,8 @@ function renderTop() {
 /* ---------- pages ---------- */
 function ph(title, sub, actions) { return h('div', { class: 'ph' }, h('div', null, h('h1', null, title), sub ? h('p', null, sub) : null), actions ? h('div', { class: 'actions' }, actions) : null); }
 function shipTable(list, opts = {}) {
-  return h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Shipment'), S.role !== 'customer' ? h('th', null, 'Customer') : null, h('th', null, 'Samples'), h('th', { class: 'hide-sm' }, 'Booked'), h('th', null, 'Status'))),
-    h('tbody', null, list.length ? list.map(s => h('tr', { class: 'click', onclick: () => go('shipment', s.id) }, h('td', null, h('span', { class: 'mono' }, s.id), h('div', { class: 'small muted' }, s.ref)), S.role !== 'customer' ? h('td', null, s.customer) : null, h('td', null, s.samples.length), h('td', { class: 'hide-sm muted' }, dfmt.format(s.created)), h('td', null, badge(s.status)))) : h('tr', null, h('td', { colspan: 5, class: 'empty' }, opts.empty || 'No shipments.')))));
+  return h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Shipment'), S.role === 'staff' ? h('th', null, 'Customer') : null, h('th', null, 'Samples'), h('th', { class: 'hide-sm' }, 'Booked'), h('th', null, 'Status'))),
+    h('tbody', null, list.length ? list.map(s => h('tr', { class: 'click', onclick: () => go('shipment', s.id) }, h('td', null, h('span', { class: 'mono' }, s.id), h('div', { class: 'small muted' }, s.ref)), S.role === 'staff' ? h('td', null, s.customer) : null, h('td', null, s.samples.length), h('td', { class: 'hide-sm muted' }, dfmt.format(s.created)), h('td', null, badge(s.status)))) : h('tr', null, h('td', { colspan: 5, class: 'empty' }, opts.empty || 'No shipments.')))));
 }
 
 function pageDashboard() {
@@ -167,7 +167,7 @@ function stat(label, value) { return h('div', { class: 'card stat' }, h('span', 
 
 function pageShipments() {
   const q = S.param?.q || '', st = S.param?.st || '';
-  const list = visibleShips().filter(s => (!st || s.status === st) && (!q || (s.id + s.ref + s.customer).toLowerCase().includes(q.toLowerCase())));
+  const list = visibleShips().filter(s => (!st || s.status === st) && (!q || (s.id + s.ref + (S.role === 'staff' ? s.customer : '')).toLowerCase().includes(q.toLowerCase())));
   const search = h('input', { placeholder: 'Search by shipment, PO or customer…', value: q, 'aria-label': 'Search shipments' });
   search.addEventListener('input', e => { S.param = { q: e.target.value, st }; const pos = e.target.selectionStart; render(); const n = $('.filters input'); n.focus(); n.setSelectionRange(pos, pos); });
   const sel = h('select', { 'aria-label': 'Filter by status', onchange: e => { S.param = { q, st: e.target.value }; render(); } }, h('option', { value: '' }, 'All statuses'), FLOW.map(([k, l]) => h('option', { value: k }, l)));
