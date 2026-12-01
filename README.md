@@ -6,4 +6,4 @@ This branch holds the December 2026 update: published pricing, Site Care, Auckla
 
 Note: the repository does not yet hold the full source. The contact app (`contact/`, `api/`, `worker/`), `package.json`/lockfile and the original images (`ft-logo.png`, `share-preview.jpg`, `work/*.jpg`) still live only in the Vercel deployment and on the local machine. Add them here before treating this repo as the source of truth.
 
-New portfolio screenshots are fetched at build time by `fetch-work-images.cjs`, pinned to a commit and checked by SHA-1.
+Deploying from this repo: the Vercel project is not Git-connected, so the preview was created with the Vercel API using the existing deployment's files plus `fetch-site-update.cjs`, which pulls the changed files from a pinned commit of this repo at build time and checks each one by SHA-1. Once the full source is in this repo (or deployed from your local copy with these files merged in), that script and `fetch-work-images.cjs` can be removed.
