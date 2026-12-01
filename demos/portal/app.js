@@ -60,9 +60,9 @@ function seed() {
     ship('SH-1040', CUSTOMERS[2], 'received', 2, [Object.assign(sample('SH-1040', 'protein', 'MW-090', ['metals']), { id: 'SH-1040-01', verified: 0.49 })])
   ];
   const groups = [
-    { id: 'EG-221', ships: ['SH-1044'], housebill: 'HB 7741 2290', flight: 'NZ123 AKL→MEL', departed: now - 3 * DAY, status: 'Delivered to lab' },
-    { id: 'EG-219', ships: ['SH-1043', 'SH-1041'], housebill: 'HB 7741 2214', flight: 'NZ121 AKL→MEL', departed: now - 6 * DAY, status: 'Delivered to lab' },
-    { id: 'EG-217', ships: ['SH-1042'], housebill: 'HB 7741 2160', flight: 'NZ123 AKL→MEL', departed: now - 10 * DAY, status: 'Delivered to lab' }
+    { id: 'EG-221', ships: ['SH-1044'], housebill: 'HB 7741 2290', flight: 'Air freight', departed: now - 3 * DAY, status: 'Delivered to lab' },
+    { id: 'EG-219', ships: ['SH-1043', 'SH-1041'], housebill: 'HB 7741 2214', flight: 'Air freight', departed: now - 6 * DAY, status: 'Delivered to lab' },
+    { id: 'EG-217', ships: ['SH-1042'], housebill: 'HB 7741 2160', flight: 'Air freight', departed: now - 10 * DAY, status: 'Delivered to lab' }
   ];
   const invoices = [
     { id: 'INV-0398', ship: 'SH-1039', amount: 1180, issued: now - 40 * DAY, due: now - 10 * DAY, status: 'overdue' },
@@ -128,7 +128,7 @@ function renderTop() {
     h('button', { class: 'btn sm menu-btn', onclick: () => $('#side').classList.toggle('open') }, 'Menu'),
     h('div', { class: 'who' }, h('span', null, 'Viewing as'),
       h('div', { class: 'seg', role: 'group', 'aria-label': 'Viewing as' }, roles.map(([r, l]) => h('button', { 'aria-pressed': String(S.role === r), onclick: () => { S.role = r; S.page = 'dashboard'; S.param = null; render(); } }, l))),
-      h('span', { class: 'hide-sm' }, isCustomer() ? 'Kauri Coast Naturals' : S.role === 'lab' ? 'Melbourne partner lab' : 'Operations team')));
+      h('span', { class: 'hide-sm' }, isCustomer() ? 'Kauri Coast Naturals' : S.role === 'lab' ? 'Partner lab' : 'Operations team')));
 }
 
 /* ---------- pages ---------- */
@@ -271,7 +271,7 @@ function pageChanges() {
 
 function pageGroups() {
   return [ph('Export groups', 'Shipments travelling together to the partner lab, with their freight details.'),
-    h('div', { class: 'card' }, h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Group'), h('th', null, 'Shipments'), h('th', null, 'Housebill'), h('th', null, 'Flight'), h('th', null, 'Departed'), h('th', null, 'Status'))),
+    h('div', { class: 'card' }, h('div', { class: 'scroll' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Group'), h('th', null, 'Shipments'), h('th', null, 'Housebill'), h('th', null, 'Freight'), h('th', null, 'Departed'), h('th', null, 'Status'))),
       h('tbody', null, S.groups.map(g => h('tr', null, h('td', { class: 'mono' }, g.id), h('td', null, g.ships.map(id => h('button', { class: 'btn sm', onclick: () => go('shipment', id) }, id))), h('td', { class: 'mono' }, g.housebill), h('td', null, g.flight), h('td', null, dfmt.format(g.departed)), h('td', null, h('span', { class: 'badge b-green' }, g.status))))))))];
 }
 function pageEmails() {
