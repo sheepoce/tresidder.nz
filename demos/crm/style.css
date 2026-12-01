@@ -97,7 +97,7 @@ textarea{resize:vertical;width:100%}
 .due-over{color:var(--danger);background:var(--danger-soft)}
 .due-today{color:var(--amber);background:var(--amber-soft)}
 .due-later{color:var(--ink)}
-.penny-ref{font-weight:650;color:var(--accent)}
+.lender-ref{font-weight:650;color:var(--accent)}
 .card-owner{display:flex;align-items:center;gap:7px;font-size:.8rem;border-top:1px solid var(--line-2);padding-top:7px;margin-top:2px;color:var(--ink)}
 .unassigned{color:var(--amber);background:var(--amber-soft);font-weight:700;border-radius:4px;padding:0 6px}
 
@@ -149,10 +149,10 @@ textarea{resize:vertical;width:100%}
 .dl dd{margin:0;font-weight:550}
 .dl dd.missing{color:var(--danger);font-weight:650}
 .dl.tight{font-size:.86rem;gap:3px 10px}
-.penny{background:linear-gradient(#fff,#fff)}
-.penny.pulse{animation:pulse 1.6s ease-out}
+.lender{background:linear-gradient(#fff,#fff)}
+.lender.pulse{animation:pulse 1.6s ease-out}
 @keyframes pulse{0%{background:var(--accent-soft)}100%{background:#fff}}
-.penny.done{background:var(--accent-soft)}
+.lender.done{background:var(--accent-soft)}
 .done-line{font-size:1rem;margin-bottom:4px}
 .done-line strong{color:var(--accent)}
 .facts{margin:10px 0 0;padding-left:18px;display:grid;gap:3px}

@@ -29,9 +29,9 @@ function seed() {
   const t = h => Math.round(now + h * H);
   const q = h => Math.round((now + h * H) / (15 * 60e3)) * 15 * 60e3;
   const a = (h, by, kind, text) => ({ at: t(h), by, kind, text });
-  const lead = (o) => Object.assign({ source: SOURCE, vehicle: '', term: null, employment: '', owner: null, next: null, lastContact: null, penny: null, lost: null }, o);
+  const lead = (o) => Object.assign({ source: SOURCE, vehicle: '', term: null, employment: '', owner: null, next: null, lastContact: null, lender: null, lost: null }, o);
   const brokers = [
-    { id: 'mike', name: 'Mia Reid', email: 'mia@example.co.nz', lead: true, active: true },
+    { id: 'mia', name: 'Mia Reid', email: 'mia@example.co.nz', lead: true, active: true },
     { id: 'aroha', name: 'Aroha Ngata', email: 'aroha@example.co.nz', active: true },
     { id: 'sam', name: 'Sam Patel', email: 'sam@example.co.nz', active: true },
     { id: 'jess', name: 'Jess Cooper', email: 'jess@example.co.nz', active: true }
@@ -43,45 +43,45 @@ function seed() {
       activity: [a(-1.8, 'system', 'received', 'Enquiry received from Website · Repayment calculator')] }),
     lead({ id: 'L103', name: 'Mere Tipene', phone: '027 555 0123', email: 'mere.tipene@example.com', region: 'Rotorua', amount: 15000, purpose: 'Debt consolidation', term: 48, employment: 'Employed full-time', page: 'Personal loan page', stage: 'new', owner: 'aroha', created: t(-27),
       next: { type: 'Call', due: q(-22) },
-      activity: [a(-26, 'mike', 'next', 'Next action: Call'), a(-26, 'mike', 'assign', 'Assigned to Aroha Ngata'), a(-27, 'system', 'received', 'Enquiry received from Website · Personal loan page')] }),
+      activity: [a(-26, 'mia', 'next', 'Next action: Call'), a(-26, 'mia', 'assign', 'Assigned to Aroha Ngata'), a(-27, 'system', 'received', 'Enquiry received from Website · Personal loan page')] }),
     lead({ id: 'L104', name: "Liam O'Connor", phone: '021 555 0134', email: 'liam.oconnor@example.com', region: 'Christchurch', amount: 19900, purpose: 'Car', vehicle: '2019 Mazda CX-5', term: 48, employment: 'Employed full-time', page: 'Car loan page', stage: 'contacted', owner: 'aroha', created: t(-46),
       lastContact: { at: t(-20), channel: 'Call', outcome: 'Spoke with client' }, next: { type: 'Call', due: q(2.5) },
-      activity: [a(-20, 'aroha', 'contact', 'Call · Spoke with client: has a car picked out at a dealer, wants to confirm repayments first'), a(-20, 'aroha', 'stage', 'Moved to Contacted'), a(-45, 'mike', 'assign', 'Assigned to Aroha Ngata'), a(-46, 'system', 'received', 'Enquiry received from Website · Car loan page')] }),
+      activity: [a(-20, 'aroha', 'contact', 'Call · Spoke with client: has a car picked out at a dealer, wants to confirm repayments first'), a(-20, 'aroha', 'stage', 'Moved to Contacted'), a(-45, 'mia', 'assign', 'Assigned to Aroha Ngata'), a(-46, 'system', 'received', 'Enquiry received from Website · Car loan page')] }),
     lead({ id: 'L105', name: 'Sophie Chen', phone: '022 555 0145', email: 'sophie.chen@example.com', region: 'Wellington', amount: 12000, purpose: 'Home improvement', term: 36, page: 'Personal loan page', stage: 'qualifying', owner: 'sam', created: t(-70),
       lastContact: { at: t(-4), channel: 'Email', outcome: 'Message sent' }, next: { type: 'Confirm details', due: q(20) },
-      activity: [a(-4, 'sam', 'contact', 'Email · Message sent: asked about her employment and time in role'), a(-28, 'sam', 'stage', 'Moved to Qualifying'), a(-28, 'sam', 'contact', 'Call · Spoke with client: kitchen renovation, quote is $12k'), a(-50, 'sam', 'contact', 'Call · No answer'), a(-69, 'mike', 'assign', 'Assigned to Sam Patel'), a(-70, 'system', 'received', 'Enquiry received from Website · Personal loan page')] }),
+      activity: [a(-4, 'sam', 'contact', 'Email · Message sent: asked about her employment and time in role'), a(-28, 'sam', 'stage', 'Moved to Qualifying'), a(-28, 'sam', 'contact', 'Call · Spoke with client: kitchen renovation, quote is $12k'), a(-50, 'sam', 'contact', 'Call · No answer'), a(-69, 'mia', 'assign', 'Assigned to Sam Patel'), a(-70, 'system', 'received', 'Enquiry received from Website · Personal loan page')] }),
     lead({ id: 'L106', name: 'Hemi Walker', phone: '021 555 0148', email: 'hemi.walker@example.com', region: 'Tauranga', amount: 34000, purpose: 'Car', vehicle: '2022 Ford Ranger XLT', term: 60, employment: 'Self-employed', page: 'Car loan page', stage: 'ready', owner: 'sam', created: t(-50),
       lastContact: { at: t(-3), channel: 'Call', outcome: 'Spoke with client' }, next: { type: 'Hand off to Lender Hub', due: q(1) },
-      activity: [a(-3, 'sam', 'stage', 'Moved to Ready for Lender Hub'), a(-3, 'sam', 'contact', 'Call · Spoke with client: all details confirmed, returning client from 2024'), a(-30, 'sam', 'contact', 'Call · Spoke with client'), a(-49, 'mike', 'assign', 'Assigned to Sam Patel'), a(-50, 'system', 'received', 'Enquiry received from Website · Car loan page')] }),
+      activity: [a(-3, 'sam', 'stage', 'Moved to Ready for Lender Hub'), a(-3, 'sam', 'contact', 'Call · Spoke with client: all details confirmed, returning client from 2024'), a(-30, 'sam', 'contact', 'Call · Spoke with client'), a(-49, 'mia', 'assign', 'Assigned to Sam Patel'), a(-50, 'system', 'received', 'Enquiry received from Website · Car loan page')] }),
     lead({ id: 'L107', name: 'Grace Liu', phone: '027 555 0156', email: 'grace.liu@example.com', region: 'Auckland', amount: 5000, purpose: 'Personal', term: 24, employment: 'Employed part-time', page: 'Repayment calculator', stage: 'contacted', owner: 'jess', created: t(-120),
       lastContact: { at: t(-74), channel: 'Text', outcome: 'Message sent' }, next: { type: 'Text', due: q(-26) },
-      activity: [a(-74, 'jess', 'contact', 'Text · Message sent: sent a repayment estimate'), a(-74, 'jess', 'stage', 'Moved to Contacted'), a(-118, 'mike', 'assign', 'Assigned to Jess Cooper'), a(-120, 'system', 'received', 'Enquiry received from Website · Repayment calculator')] }),
+      activity: [a(-74, 'jess', 'contact', 'Text · Message sent: sent a repayment estimate'), a(-74, 'jess', 'stage', 'Moved to Contacted'), a(-118, 'mia', 'assign', 'Assigned to Jess Cooper'), a(-120, 'system', 'received', 'Enquiry received from Website · Repayment calculator')] }),
     lead({ id: 'L108', name: 'Daniel Fale', phone: '021 555 0167', email: 'daniel.fale@example.com', region: 'Porirua', amount: 9500, purpose: 'Motorbike', vehicle: '2023 Yamaha MT-07', term: 36, employment: 'Employed full-time', page: 'Car loan page', stage: 'qualifying', owner: 'jess', created: t(-60),
       lastContact: { at: t(-6), channel: 'Call', outcome: 'Spoke with client' }, next: { type: 'Call', due: q(44) },
-      activity: [a(-6, 'jess', 'details', 'Updated details: amount'), a(-6, 'jess', 'contact', 'Call · Spoke with client: has a $2,000 deposit, amount now $9,500'), a(-30, 'jess', 'stage', 'Moved to Qualifying'), a(-58, 'mike', 'assign', 'Assigned to Jess Cooper'), a(-60, 'system', 'received', 'Enquiry received from Website · Car loan page')] }),
+      activity: [a(-6, 'jess', 'details', 'Updated details: amount'), a(-6, 'jess', 'contact', 'Call · Spoke with client: has a $2,000 deposit, amount now $9,500'), a(-30, 'jess', 'stage', 'Moved to Qualifying'), a(-58, 'mia', 'assign', 'Assigned to Jess Cooper'), a(-60, 'system', 'received', 'Enquiry received from Website · Car loan page')] }),
     lead({ id: 'L109', name: 'Olivia Brown', phone: '022 555 0178', email: 'olivia.brown@example.com', region: 'Dunedin', amount: 22000, purpose: 'Car', vehicle: '2020 Toyota Corolla Hybrid', term: 60, employment: 'Employed full-time', page: 'Car loan page', stage: 'ready', owner: 'aroha', created: t(-40),
       lastContact: { at: t(-5), channel: 'Call', outcome: 'Spoke with client' }, next: { type: 'Hand off to Lender Hub', due: q(3) },
-      activity: [a(-5, 'aroha', 'stage', 'Moved to Ready for Lender Hub'), a(-5, 'aroha', 'contact', 'Call · Spoke with client: everything confirmed, happy to start the application'), a(-39, 'mike', 'assign', 'Assigned to Aroha Ngata'), a(-40, 'system', 'received', 'Enquiry received from Website · Car loan page')] }),
+      activity: [a(-5, 'aroha', 'stage', 'Moved to Ready for Lender Hub'), a(-5, 'aroha', 'contact', 'Call · Spoke with client: everything confirmed, happy to start the application'), a(-39, 'mia', 'assign', 'Assigned to Aroha Ngata'), a(-40, 'system', 'received', 'Enquiry received from Website · Car loan page')] }),
     lead({ id: 'L110', name: 'Nikau Harris', phone: '027 555 0189', email: 'nikau.harris@example.com', region: 'Nelson', amount: 41000, purpose: 'Boat', vehicle: '2018 Haines Hunter 595', term: 84, employment: 'Self-employed', page: 'Personal loan page', stage: 'handed', owner: 'sam', created: t(-96),
-      lastContact: { at: t(-31), channel: 'Call', outcome: 'Spoke with client' }, penny: { mode: 'created', ref: 'APP-20417', at: t(-30), by: 'sam' },
-      activity: [a(-30, 'sam', 'handoff', 'Created Lender Hub application APP-20417'), a(-31, 'sam', 'contact', 'Call · Spoke with client'), a(-95, 'mike', 'assign', 'Assigned to Sam Patel'), a(-96, 'system', 'received', 'Enquiry received from Website · Personal loan page')] }),
+      lastContact: { at: t(-31), channel: 'Call', outcome: 'Spoke with client' }, lender: { mode: 'created', ref: 'APP-20417', at: t(-30), by: 'sam' },
+      activity: [a(-30, 'sam', 'handoff', 'Created Lender Hub application APP-20417'), a(-31, 'sam', 'contact', 'Call · Spoke with client'), a(-95, 'mia', 'assign', 'Assigned to Sam Patel'), a(-96, 'system', 'received', 'Enquiry received from Website · Personal loan page')] }),
     lead({ id: 'L111', name: 'Emma Wilson', phone: '021 555 0190', email: 'emma.wilson@example.com', region: 'Palmerston North', amount: 18500, purpose: 'Debt consolidation', term: 48, employment: 'Employed full-time', page: 'Personal loan page', stage: 'handed', owner: 'aroha', created: t(-140),
-      lastContact: { at: t(-53), channel: 'Call', outcome: 'Spoke with client' }, penny: { mode: 'linked', ref: 'APP-10391', at: t(-52), by: 'aroha' },
-      activity: [a(-52, 'aroha', 'handoff', 'Linked to existing Lender Hub deal APP-10391'), a(-53, 'aroha', 'contact', 'Call · Spoke with client'), a(-138, 'mike', 'assign', 'Assigned to Aroha Ngata'), a(-140, 'system', 'received', 'Enquiry received from Website · Personal loan page')] }),
+      lastContact: { at: t(-53), channel: 'Call', outcome: 'Spoke with client' }, lender: { mode: 'linked', ref: 'APP-10391', at: t(-52), by: 'aroha' },
+      activity: [a(-52, 'aroha', 'handoff', 'Linked to existing Lender Hub deal APP-10391'), a(-53, 'aroha', 'contact', 'Call · Spoke with client'), a(-138, 'mia', 'assign', 'Assigned to Aroha Ngata'), a(-140, 'system', 'received', 'Enquiry received from Website · Personal loan page')] }),
     lead({ id: 'L112', name: 'Jack Morrison', phone: '022 555 0111', email: 'jack.m@example.com', region: 'Napier', amount: 3000, purpose: 'Personal', term: 12, page: 'Repayment calculator', stage: 'lost', owner: 'jess', created: t(-160),
       lastContact: { at: t(-90), channel: 'Call', outcome: 'Spoke with client' }, lost: 'Went with another lender',
-      activity: [a(-90, 'jess', 'lost', 'Not proceeding: Went with another lender'), a(-90, 'jess', 'contact', 'Call · Spoke with client'), a(-158, 'mike', 'assign', 'Assigned to Jess Cooper'), a(-160, 'system', 'received', 'Enquiry received from Website · Repayment calculator')] }),
-    lead({ id: 'L113', name: 'Ana Taufa', phone: '027 555 0122', email: 'ana.taufa@example.com', region: 'Auckland', amount: 16000, purpose: 'Car', vehicle: '2018 Honda Jazz', term: 48, employment: 'Employed full-time', page: 'Car loan page', stage: 'contacted', owner: 'mike', created: t(-30),
+      activity: [a(-90, 'jess', 'lost', 'Not proceeding: Went with another lender'), a(-90, 'jess', 'contact', 'Call · Spoke with client'), a(-158, 'mia', 'assign', 'Assigned to Jess Cooper'), a(-160, 'system', 'received', 'Enquiry received from Website · Repayment calculator')] }),
+    lead({ id: 'L113', name: 'Ana Taufa', phone: '027 555 0122', email: 'ana.taufa@example.com', region: 'Auckland', amount: 16000, purpose: 'Car', vehicle: '2018 Honda Jazz', term: 48, employment: 'Employed full-time', page: 'Car loan page', stage: 'contacted', owner: 'mia', created: t(-30),
       lastContact: { at: t(-8), channel: 'Email', outcome: 'Message sent' }, next: { type: 'Call', due: q(22) },
-      activity: [a(-8, 'mike', 'contact', 'Email · Message sent: sent what she needs to have ready'), a(-8, 'mike', 'stage', 'Moved to Contacted'), a(-29, 'mike', 'assign', 'Assigned to Mia'), a(-30, 'system', 'received', 'Enquiry received from Website · Car loan page')] })
+      activity: [a(-8, 'mia', 'contact', 'Email · Message sent: sent what she needs to have ready'), a(-8, 'mia', 'stage', 'Moved to Contacted'), a(-29, 'mia', 'assign', 'Assigned to Mia'), a(-30, 'system', 'received', 'Enquiry received from Website · Car loan page')] })
   ];
-  const penny = [
+  const lender = [
     { ref: 'APP-10482', name: 'Hemi Walker', email: 'hemi.walker@example.com', phone: '021 555 0148', status: 'Settled, Mar 2024' },
     { ref: 'APP-10391', name: 'Emma Wilson', email: 'emma.wilson@example.com', phone: '021 555 0190', status: 'Documents requested' },
     { ref: 'APP-10877', name: 'Rangi Singh', email: 'rangi.s@example.com', phone: '022 555 0300', status: 'Settled, Aug 2025' },
     { ref: 'APP-20417', name: 'Nikau Harris', email: 'nikau.harris@example.com', phone: '027 555 0189', status: 'Application started' }
   ];
-  return { v: 2, brokers, leads, penny, seq: 113, pennySeq: 20417, incoming: 0, role: 'mike', view: 'leads' };
+  return { v: 2, brokers, leads, lender, seq: 113, lenderSeq: 20417, incoming: 0, role: 'mia', view: 'leads' };
 }
 
 /* ---------- state ---------- */
@@ -154,17 +154,17 @@ const initials = n => n.split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpper
 const broker = id => S.brokers.find(b => b.id === id);
 const who = id => id === 'system' ? 'Website' : (broker(id)?.name || 'Former broker');
 const short = id => id === 'system' ? 'Website' : id === S.role ? 'You' : (broker(id)?.name.split(' ')[0] || 'Former broker');
-const isMike = () => broker(S.role)?.lead === true;
+const isLead = () => broker(S.role)?.lead === true;
 const activeBrokers = () => S.brokers.filter(b => b.active);
 const avatarClass = id => 'av av' + (Math.max(0, S.brokers.findIndex(b => b.id === id)) % 6);
-const visible = l => isMike() || l.owner === S.role;
+const visible = l => isLead() || l.owner === S.role;
 const isOverdue = l => OPEN.has(l.stage) && l.next && l.next.due < Date.now();
 const noFirstContact = l => OPEN.has(l.stage) && l.owner && !l.lastContact && Date.now() - l.created > 4 * H;
 const missing = l => REQUIRED.filter(([k]) => l[k] == null || l[k] === '').map(([, label]) => label);
 const findLead = id => S.leads.find(l => l.id === id);
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9@.]/g, '');
-function pennyMatch(l) {
-  return S.penny.find(d => (l.email && norm(d.email) === norm(l.email)) || (l.phone && norm(d.phone) === norm(l.phone)) || norm(d.name) === norm(l.name));
+function lenderMatch(l) {
+  return S.lender.find(d => (l.email && norm(d.email) === norm(l.email)) || (l.phone && norm(d.phone) === norm(l.phone)) || norm(d.name) === norm(l.name));
 }
 
 function log(l, kind, text, by) { l.activity.unshift({ at: Date.now(), by: by || S.role, kind, text }); }
@@ -196,12 +196,12 @@ function setStage(l, stage) {
   return true;
 }
 function handoff(l, mode, ref) {
-  if (l.penny) return;
+  if (l.lender) return;
   if (mode === 'created') {
-    S.pennySeq += 1; ref = 'APP-' + S.pennySeq;
-    S.penny.push({ ref, name: l.name, email: l.email, phone: l.phone, status: 'Application started' });
+    S.lenderSeq += 1; ref = 'APP-' + S.lenderSeq;
+    S.lender.push({ ref, name: l.name, email: l.email, phone: l.phone, status: 'Application started' });
   }
-  l.penny = { mode, ref, at: Date.now(), by: S.role };
+  l.lender = { mode, ref, at: Date.now(), by: S.role };
   l.stage = 'handed'; l.next = null; ui.panel = null;
   log(l, 'handoff', mode === 'created' ? 'Created Lender Hub application ' + ref : 'Linked to existing Lender Hub deal ' + ref);
   commit('Simulated: ' + (mode === 'created' ? 'Lender Hub application ' + ref + ' created.' : 'linked to ' + ref + '.') + ' Nothing was sent to Lender Hub.');
@@ -209,7 +209,7 @@ function handoff(l, mode, ref) {
 function simulateEnquiry() {
   const src = INCOMING[S.incoming % INCOMING.length]; S.incoming += 1;
   S.seq += 1;
-  const l = Object.assign({ id: 'L' + S.seq, source: SOURCE, owner: null, stage: 'new', created: Date.now(), next: null, lastContact: null, penny: null, lost: null, activity: [] }, structuredClone(src));
+  const l = Object.assign({ id: 'L' + S.seq, source: SOURCE, owner: null, stage: 'new', created: Date.now(), next: null, lastContact: null, lender: null, lost: null, activity: [] }, structuredClone(src));
   l.activity.push({ at: Date.now(), by: 'system', kind: 'received', text: 'Enquiry received from Website · ' + src.page });
   S.leads.push(l);
   ui.open = l.id; ui.panel = null;
@@ -223,16 +223,16 @@ function renderHeader() {
   role.value = S.role;
   const nav = $('#nav');
   const tab = (id, label) => h('button', { type: 'button', class: 'tab', 'aria-current': S.view === id ? 'page' : null, onclick: () => { S.view = id; ui.removing = null; commit(); } }, label);
-  fill(nav, tab('leads', isMike() ? 'Leads' : 'My leads'), isMike() ? tab('team', 'Team') : null);
+  fill(nav, tab('leads', isLead() ? 'Leads' : 'My leads'), isLead() ? tab('team', 'Team') : null);
 }
 
 /* ---------- board ---------- */
 function filtered() {
   const q = ui.q.trim().toLowerCase();
   return S.leads.filter(l => visible(l)
-    && (!isMike() || ui.owner === 'all' || (ui.owner === 'none' ? !l.owner : l.owner === ui.owner))
+    && (!isLead() || ui.owner === 'all' || (ui.owner === 'none' ? !l.owner : l.owner === ui.owner))
     && (!ui.overdue || isOverdue(l) || noFirstContact(l))
-    && (!q || [l.name, l.email, l.phone, l.purpose, l.vehicle, l.id, l.penny?.ref].some(v => v && String(v).toLowerCase().includes(q))));
+    && (!q || [l.name, l.email, l.phone, l.purpose, l.vehicle, l.id, l.lender?.ref].some(v => v && String(v).toLowerCase().includes(q))));
 }
 function renderBoard() {
   const main = $('#main');
@@ -246,17 +246,17 @@ function renderBoard() {
     oninput: e => { ui.q = e.target.value; renderColumns(); } });
   const controls = h('div', { class: 'toolbar-controls' },
     h('div', { class: 'search' }, search),
-    isMike() ? select('owner', [['all', 'All owners'], ['none', 'Unassigned (' + unassigned + ')'], ...activeBrokers().map(b => [b.id, b.name])], ui.owner,
+    isLead() ? select('owner', [['all', 'All owners'], ['none', 'Unassigned (' + unassigned + ')'], ...activeBrokers().map(b => [b.id, b.name])], ui.owner,
       { 'aria-label': 'Filter by owner', onchange: e => { ui.owner = e.target.value; renderColumns(); } }) : null,
     h('button', { type: 'button', class: 'chip-toggle', 'aria-pressed': String(ui.overdue), onclick: () => { ui.overdue = !ui.overdue; render(); } }, 'Needs follow-up', h('b', null, String(over))),
     h('button', { type: 'button', class: 'chip-toggle', 'aria-pressed': String(ui.closed), onclick: () => { ui.closed = !ui.closed; render(); } }, 'Not proceeding', h('b', null, String(closedCount))),
-    isMike() ? btn('Simulate website enquiry', simulateEnquiry, 'btn btn-ghost') : null
+    isLead() ? btn('Simulate website enquiry', simulateEnquiry, 'btn btn-ghost') : null
   );
   fill(main,
     h('div', { class: 'page-head' },
       h('div', null,
-        h('h1', null, isMike() ? 'Leads' : 'My leads'),
-        h('p', { class: 'sub' }, (isMike() ? 'Everyone on the team · ' : 'Only leads assigned to you · ') + open.length + ' open',
+        h('h1', null, isLead() ? 'Leads' : 'My leads'),
+        h('p', { class: 'sub' }, (isLead() ? 'Everyone on the team · ' : 'Only leads assigned to you · ') + open.length + ' open',
           h('span', { class: 'source-note' }, 'Lead source: Website (Velocity not connected)'))),
       controls),
     h('div', { id: 'board', class: 'board' })
@@ -273,7 +273,7 @@ function renderColumns() {
   const cols = ui.closed ? [...STAGES, ['lost', 'Not proceeding']] : STAGES;
   board.classList.toggle('with-closed', ui.closed);
   board.replaceChildren(...cols.map(([id, label]) => {
-    const items = rows.filter(l => l.stage === id).sort(id === 'handed' ? (a, b) => b.penny.at - a.penny.at : sortLeads);
+    const items = rows.filter(l => l.stage === id).sort(id === 'handed' ? (a, b) => b.lender.at - a.lender.at : sortLeads);
     const total = items.reduce((s, l) => s + (Number(l.amount) || 0), 0);
     const list = h('div', { class: 'col-body' }, items.length ? items.map(card) : h('p', { class: 'empty' }, id === 'new' ? 'No new enquiries' : 'Nothing here'));
     const col = h('section', { class: 'col col-' + id, 'aria-label': label, dataset: null },
@@ -304,12 +304,12 @@ function card(l) {
       l.lastContact ? h('span', null, l.lastContact.channel + ' · ' + ago(l.lastContact.at) + (l.lastContact.outcome === 'No answer' || l.lastContact.outcome === 'Left voicemail' ? ' · no answer' : ''))
         : h('span', { class: noFirstContact(l) ? 'warn' : 'muted' }, 'No contact in ' + span(Date.now() - l.created))),
     nextLine(l),
-    isMike() ? h('span', { class: 'card-owner' }, l.owner ? [h('span', { class: avatarClass(l.owner), 'aria-hidden': 'true' }, initials(who(l.owner))), who(l.owner)] : h('span', { class: 'unassigned' }, 'Unassigned')) : null
+    isLead() ? h('span', { class: 'card-owner' }, l.owner ? [h('span', { class: avatarClass(l.owner), 'aria-hidden': 'true' }, initials(who(l.owner))), who(l.owner)] : h('span', { class: 'unassigned' }, 'Unassigned')) : null
   );
   return c;
 }
 function nextLine(l) {
-  if (l.stage === 'handed') return h('span', { class: 'card-line' }, h('span', { class: 'lbl' }, 'Lender Hub'), h('span', { class: 'penny-ref' }, l.penny.ref + ' · lender submission with Mia'));
+  if (l.stage === 'handed') return h('span', { class: 'card-line' }, h('span', { class: 'lbl' }, 'Lender Hub'), h('span', { class: 'lender-ref' }, l.lender.ref + ' · lender submission with Mia'));
   if (l.stage === 'lost') return h('span', { class: 'card-line' }, h('span', { class: 'lbl' }, 'Reason'), h('span', { class: 'muted' }, l.lost));
   if (!l.next) return h('span', { class: 'card-line' }, h('span', { class: 'lbl' }, 'Next'), h('span', { class: 'warn' }, l.owner ? 'Nothing scheduled' : 'Assign an owner'));
   return h('span', { class: 'card-line' }, h('span', { class: 'lbl' }, 'Next'), h('span', { class: 'due ' + dueClass(l.next.due) }, l.next.type + ' · ' + dueText(l.next.due)));
@@ -332,20 +332,20 @@ function renderDrawer() {
     ownerBlock(l),
     isOpen ? workBlock(l) : null,
     l.stage === 'lost' ? h('section', { class: 'dr-sec' }, h('h3', null, 'Not proceeding'), h('p', { class: 'muted' }, l.lost), btn('Reopen lead', () => { l.stage = 'contacted'; l.lost = null; log(l, 'stage', 'Reopened, moved to Contacted'); commit('Lead reopened.'); }, 'btn btn-ghost')) : null,
-    pennyBlock(l),
+    lenderBlock(l),
     detailsBlock(l),
     activityBlock(l)
   );
-  if (ui.flash === 'handoff') { ui.flash = null; const p = d.querySelector('.penny'); if (p) { p.scrollIntoView({ block: 'nearest' }); p.classList.add('pulse'); } }
+  if (ui.flash === 'handoff') { ui.flash = null; const p = d.querySelector('.lender'); if (p) { p.scrollIntoView({ block: 'nearest' }); p.classList.add('pulse'); } }
 }
 function ownerBlock(l) {
-  const canEdit = isMike() && l.stage !== 'handed';
+  const canEdit = isLead() && l.stage !== 'handed';
   return h('section', { class: 'dr-sec owner-row' },
     h('div', null, h('h3', null, 'Owner'),
       canEdit ? select('owner', [['', 'Unassigned'], ...activeBrokers().map(b => [b.id, b.lead ? b.name + ' (you)' : b.name])], l.owner,
         { 'aria-label': 'Lead owner', onchange: e => { assign(l, e.target.value || null); commit(e.target.value ? 'Assigned to ' + who(e.target.value) + '.' : 'Lead unassigned.'); } })
         : h('p', { class: 'owner-name' }, l.owner ? [h('span', { class: avatarClass(l.owner), 'aria-hidden': 'true' }, initials(who(l.owner))), l.owner === S.role ? 'You' : who(l.owner)] : 'Unassigned')),
-    canEdit && l.owner !== 'mike' && OPEN.has(l.stage) ? btn('Take over', () => { assign(l, 'mike', 'taken over'); commit('You now own ' + l.name + '.'); }, 'btn btn-ghost') : null
+    canEdit && l.owner !== 'mia' && OPEN.has(l.stage) ? btn('Take over', () => { assign(l, 'mia', 'taken over'); commit('You now own ' + l.name + '.'); }, 'btn btn-ghost') : null
   );
 }
 function workBlock(l) {
@@ -448,14 +448,14 @@ function editForm(l) {
     h('div', { class: 'form-actions' }, h('button', { type: 'submit', class: 'btn' }, 'Save details'), btn('Cancel', () => { ui.panel = null; render(); }, 'btn btn-quiet')));
   return f;
 }
-function pennyBlock(l) {
+function lenderBlock(l) {
   if (l.stage === 'lost') return null;
-  const sec = h('section', { class: 'dr-sec penny' }, h('div', { class: 'sec-head' }, h('h3', null, 'Lender Hub handoff'), h('span', { class: 'tag' }, 'Simulated')));
-  if (l.penny) {
+  const sec = h('section', { class: 'dr-sec lender' }, h('div', { class: 'sec-head' }, h('h3', null, 'Lender Hub handoff'), h('span', { class: 'tag' }, 'Simulated')));
+  if (l.lender) {
     sec.classList.add('done');
     sec.append(
-      h('p', { class: 'done-line' }, (l.penny.mode === 'created' ? 'Application created in Lender Hub' : 'Linked to existing Lender Hub deal'), h('strong', null, ' ' + l.penny.ref)),
-      h('p', { class: 'muted small' }, 'By ' + who(l.penny.by) + ' · ' + fullFmt.format(l.penny.at) + '. Details were sent once.'),
+      h('p', { class: 'done-line' }, (l.lender.mode === 'created' ? 'Application created in Lender Hub' : 'Linked to existing Lender Hub deal'), h('strong', null, ' ' + l.lender.ref)),
+      h('p', { class: 'muted small' }, 'By ' + who(l.lender.by) + ' · ' + fullFmt.format(l.lender.at) + '. Details were sent once.'),
       h('ul', { class: 'facts' },
         h('li', null, 'Documents and ID are collected in Lender Hub, not here.'),
         h('li', null, 'Lender submission: ', h('strong', null, 'Mia'), ', in Lender Hub.')));
@@ -472,7 +472,7 @@ function pennyBlock(l) {
     sec.append(h('p', { class: 'warn small' }, 'Fill in ' + miss.join(', ').toLowerCase() + ' before handing off.'), h('div', { class: 'form-actions' }, btn('Edit details', () => { ui.panel = 'edit'; render(); }, 'btn btn-ghost')));
     return sec;
   }
-  const match = pennyMatch(l);
+  const match = lenderMatch(l);
   if (ui.panel === 'confirm') {
     sec.append(h('div', { class: 'confirm' },
       h('p', null, h('strong', null, 'Lender Hub will receive:')),
@@ -485,17 +485,17 @@ function pennyBlock(l) {
   if (ui.panel === 'link') {
     const f = h('form', { class: 'panel', onsubmit: e => {
       e.preventDefault(); const ref = f.elements.ref.value.trim().toUpperCase();
-      const deal = S.penny.find(d => d.ref === ref);
+      const deal = S.lender.find(d => d.ref === ref);
       if (!deal) { toast('No Lender Hub deal with reference ' + (ref || '(blank)') + ' in the demo data.'); return; }
-      if (S.leads.some(x => x.penny?.ref === ref)) { toast(ref + ' is already linked to another lead.'); return; }
+      if (S.leads.some(x => x.lender?.ref === ref)) { toast(ref + ' is already linked to another lead.'); return; }
       handoff(l, 'linked', ref);
     } }, field('Lender Hub deal reference', h('input', { name: 'ref', placeholder: 'APP-10482', value: match ? match.ref : '', required: true })),
-      h('p', { class: 'muted small' }, 'Demo references: ' + S.penny.filter(d => !S.leads.some(x => x.penny?.ref === d.ref)).map(d => d.ref + ' (' + d.name + ')').join(', ')),
+      h('p', { class: 'muted small' }, 'Demo references: ' + S.lender.filter(d => !S.leads.some(x => x.lender?.ref === d.ref)).map(d => d.ref + ' (' + d.name + ')').join(', ')),
       h('div', { class: 'form-actions' }, h('button', { type: 'submit', class: 'btn' }, 'Link deal'), btn('Back', () => { ui.panel = null; render(); }, 'btn btn-quiet')));
     sec.append(f);
     return sec;
   }
-  if (match && !S.leads.some(x => x.penny?.ref === match.ref)) {
+  if (match && !S.leads.some(x => x.lender?.ref === match.ref)) {
     sec.append(h('div', { class: 'match' },
       h('p', null, h('strong', null, 'Already in Lender Hub? '), 'Found ', h('strong', null, match.ref), ' for ' + match.name + ' (' + match.status + '). Matched on ' + (norm(match.email) === norm(l.email) ? 'email' : norm(match.phone) === norm(l.phone) ? 'mobile' : 'name') + '.'),
       h('div', { class: 'form-actions' }, btn('Link to ' + match.ref, () => handoff(l, 'linked', match.ref), 'btn'), btn('Create new application', () => { ui.panel = 'confirm'; render(); }, 'btn btn-ghost'))));
@@ -518,7 +518,7 @@ function renderTeam() {
   const now = Date.now();
   const open = S.leads.filter(l => OPEN.has(l.stage));
   const handed = S.leads.filter(l => l.stage === 'handed');
-  const week = handed.filter(l => now - l.penny.at < 7 * 24 * H);
+  const week = handed.filter(l => now - l.lender.at < 7 * 24 * H);
   const tile = (n, label, cls, onclick) => h(onclick ? 'button' : 'div', { class: 'tile ' + (cls || ''), type: onclick ? 'button' : null, onclick }, h('strong', null, String(n)), h('span', null, label));
   const goBoard = (owner, overdue) => () => { S.view = 'leads'; ui.owner = owner; ui.overdue = !!overdue; commit(); };
 
@@ -536,13 +536,13 @@ function renderTeam() {
       h('span', { class: 'reason ' + cls }, reason), l.owner ? h('span', { class: 'muted' }, ' · ' + who(l.owner) + (l.lastContact ? ', last contact ' + ago(l.lastContact.at) : '')) : null),
     !l.owner
       ? select('assign', [['', 'Assign to…'], ...activeBrokers().map(b => [b.id, b.lead ? 'Me' : b.name])], '', { 'aria-label': 'Assign ' + l.name, onchange: e => { if (e.target.value) { assign(l, e.target.value); commit('Assigned ' + l.name + ' to ' + who(e.target.value) + '.'); } } })
-      : h('div', { class: 'attn-act' }, l.owner !== 'mike' ? btn('Take over', () => { assign(l, 'mike', 'taken over'); commit('You now own ' + l.name + '.'); }, 'btn btn-quiet') : null, btn('Open', () => { ui.open = l.id; ui.panel = null; render(); }, 'btn btn-ghost'))
+      : h('div', { class: 'attn-act' }, l.owner !== 'mia' ? btn('Take over', () => { assign(l, 'mia', 'taken over'); commit('You now own ' + l.name + '.'); }, 'btn btn-quiet') : null, btn('Open', () => { ui.open = l.id; ui.panel = null; render(); }, 'btn btn-ghost'))
   )) : h('li', { class: 'empty' }, 'Nothing waiting. Everyone is on top of their follow-ups.'));
 
-  const lender = h('ul', { class: 'attn' }, handed.length ? handed.sort((a, b) => b.penny.at - a.penny.at).map(l => h('li', null,
+  const lender = h('ul', { class: 'attn' }, handed.length ? handed.sort((a, b) => b.lender.at - a.lender.at).map(l => h('li', null,
     h('div', { class: 'attn-main' }, h('button', { type: 'button', class: 'link', onclick: () => { ui.open = l.id; ui.panel = null; render(); } }, l.name),
       h('span', { class: 'muted' }, ' · ' + money(l.amount) + ' ' + l.purpose.toLowerCase()), h('br'),
-      h('span', { class: 'penny-ref' }, l.penny.ref), h('span', { class: 'muted' }, ' · ' + (l.penny.mode === 'created' ? 'created' : 'linked') + ' by ' + who(l.penny.by) + ' ' + ago(l.penny.at))),
+      h('span', { class: 'lender-ref' }, l.lender.ref), h('span', { class: 'muted' }, ' · ' + (l.lender.mode === 'created' ? 'created' : 'linked') + ' by ' + who(l.lender.by) + ' ' + ago(l.lender.at))),
     h('span', { class: 'muted small' }, 'Submit in Lender Hub'))) : h('li', { class: 'empty' }, 'Nothing handed off yet.'));
 
   const rows = activeBrokers().map(b => {
@@ -550,7 +550,7 @@ function renderTeam() {
     const o = mine.filter(l => OPEN.has(l.stage));
     const lastAct = S.leads.flatMap(l => l.activity).filter(a => a.by === b.id).reduce((m, a) => Math.max(m, a.at), 0);
     const over = o.filter(l => isOverdue(l) || noFirstContact(l)).length;
-    const hand = mine.filter(l => l.penny && l.penny.by === b.id && now - l.penny.at < 7 * 24 * H).length;
+    const hand = mine.filter(l => l.lender && l.lender.by === b.id && now - l.lender.at < 7 * 24 * H).length;
     const tr = h('tr', null,
       h('th', { scope: 'row' }, h('span', { class: 'who' }, h('span', { class: avatarClass(b.id), 'aria-hidden': 'true' }, initials(b.name)), h('span', null, b.name, b.lead ? h('span', { class: 'tag' }, 'Team lead') : null, h('small', null, b.email)))),
       h('td', { class: 'num' }, String(o.length)),
@@ -569,7 +569,7 @@ function renderTeam() {
       commit(b.name + ' removed. ' + (o.length ? o.length + ' open lead' + (o.length > 1 ? 's' : '') + ' moved to ' + (to ? who(to) : 'Unassigned') + '.' : ''));
     } },
       h('p', null, h('strong', null, 'Remove ' + b.name + '? '), o.length ? 'Their ' + o.length + ' open lead' + (o.length > 1 ? 's go' : ' goes') + ' to:' : 'They have no open leads.'),
-      o.length ? select('to', [...others.map(x => [x.id, x.lead ? 'Me (Mia)' : x.name]), ['', 'Unassigned']], 'mike', { 'aria-label': 'Reassign leads to' }) : h('input', { type: 'hidden', name: 'to', value: '' }),
+      o.length ? select('to', [...others.map(x => [x.id, x.lead ? 'Me (Mia)' : x.name]), ['', 'Unassigned']], 'mia', { 'aria-label': 'Reassign leads to' }) : h('input', { type: 'hidden', name: 'to', value: '' }),
       h('button', { type: 'submit', class: 'btn btn-danger' }, 'Remove broker'), btn('Cancel', () => { ui.removing = null; render(); }, 'btn btn-quiet'),
       h('p', { class: 'muted small' }, 'Their history stays on each lead. Leads already in Lender Hub keep their original broker.'));
     return [tr, h('tr', { class: 'remove-row' }, h('td', { colspan: '6' }, f))];
@@ -616,8 +616,8 @@ function renderTeam() {
 
 /* ---------- render ---------- */
 function render() {
-  if (!broker(S.role)?.active) S.role = 'mike';
-  if (!isMike()) S.view = 'leads';
+  if (!broker(S.role)?.active) S.role = 'mia';
+  if (!isLead()) S.view = 'leads';
   renderHeader();
   if (S.view === 'team') renderTeam(); else renderBoard();
   renderDrawer();
