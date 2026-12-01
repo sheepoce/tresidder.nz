@@ -5,11 +5,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const COMMIT = '9eca006';
+const COMMIT = 'cc93c28';
 const BASE = `https://raw.githubusercontent.com/sheepoce/tresidder.nz/${COMMIT}/`;
 const FILES = {
   'site/index.html': '185fbe2f2cc72e5702cc31f8e6d8fab899e8ca47',
-  'site/styles.css': 'b59a56ee2182c11a991d76e7208c25491d19552c',
+  'site/styles.css': 'ba4de819ead62f2b3acdaedebec65fe24ace91cb',
   'site/sitemap.xml': '0d4a94cf7b64b2d77cf9051eae6c28996a56d09c',
   'site/websites/index.html': 'd8d7b382eb9768aceea953b35b839749064fa64c',
   'site/portal-discovery/index.html': '268180b4c2d76acddf8cd988a926d2cd01e40b86',
