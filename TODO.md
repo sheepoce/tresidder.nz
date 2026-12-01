@@ -11,3 +11,8 @@
 ## Before going live
 - [ ] Promote the preview deployment once Freddie approves.
 - [ ] Add the full source to this repo (contact app, `package.json`, original images) so it becomes the source of truth.
+
+## Demos (demo.tresidder.nz)
+- Live: /crm/ (Northbank Finance), /tasks/ (Docket), /portal/ (Tidemark Testing). All fictional, in-memory, reset on reload.
+- Served by the Cloudflare Worker `tresidder-demos` from `demos/` at the commit in its `COMMIT` binding. To update: push, then change `COMMIT` in the Worker settings. Bump `?v=` on asset links in the demo HTML when CSS or JS changes.
+- Homepage "Tools I've built" section links to them. Screenshots: site/work/tool-*.webp.
