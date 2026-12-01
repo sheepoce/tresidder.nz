@@ -124,3 +124,6 @@ tr.click:hover td{background:#f8fafc}
 }
 
 [hidden]{display:none!important}
+.main>.card{margin-bottom:16px}
+.top .menu-btn{display:none}
+@media(max-width:760px){.top .menu-btn{display:inline-flex}}
