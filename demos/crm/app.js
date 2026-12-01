@@ -257,7 +257,7 @@ function renderBoard() {
       h('div', null,
         h('h1', null, isLead() ? 'Leads' : 'My leads'),
         h('p', { class: 'sub' }, (isLead() ? 'Everyone on the team · ' : 'Only leads assigned to you · ') + open.length + ' open',
-          h('span', { class: 'source-note' }, 'Lead source: Website (Velocity not connected)'))),
+          h('span', { class: 'source-note' }, 'Lead source: website enquiry form'))),
       controls),
     h('div', { id: 'board', class: 'board' })
   );

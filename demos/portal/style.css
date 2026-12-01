@@ -122,3 +122,5 @@ tr.click:hover td{background:#f8fafc}
   .hide-sm{display:none}
   th,td{padding:8px 10px}
 }
+
+[hidden]{display:none!important}
