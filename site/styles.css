@@ -138,3 +138,41 @@ html{scroll-padding-top:calc(var(--header-height) + var(--header-gap) + env(safe
 .cta-band .text-link:hover{color:#fff;opacity:.8}
 @media(max-width:1100px){.prose-section{grid-template-columns:1fr 2.3fr;gap:30px}}
 @media(max-width:700px){.page-hero{padding-top:40px}.page-hero h1{font-size:44px}.page-hero h1 br{display:none}.prose-section{grid-template-columns:1fr;gap:13px}.prose p,.prose li{font-size:16px}.cta-band p{font-size:17px}}
+
+/* Pricing: two plans with header panels, plus add-ons */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start;max-width:1180px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:10px;background:#fff}
+.plan-featured{background:var(--soft)}
+.plan-head{position:relative;background:var(--soft);border-radius:12px;padding:26px 26px 26px}
+.plan-featured .plan-head{background:#fff;box-shadow:0 2px 10px #00000014}
+.plan-icon{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:10px;background:#fff;box-shadow:0 1px 4px #00000024;margin-bottom:22px}
+.plan-featured .plan-icon{background:var(--soft);box-shadow:0 1px 3px #0000001f}
+.plan-icon svg,.plan-list svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.plan-badge{position:absolute;top:24px;right:24px;background:var(--blue);color:#fff;font-size:12px;border-radius:20px;padding:3px 11px}
+.plan-head h3{font-size:clamp(24px,2.1vw,32px);margin:0 0 10px}
+.plan-for{font-size:16px;color:var(--muted);margin:0 0 22px;max-width:360px}
+.plan-price{font-size:clamp(44px,4vw,60px);font-weight:600;letter-spacing:-.06em;line-height:1;margin:0 0 24px}
+.plan-price small{font-size:16px;font-weight:400;letter-spacing:-.02em;color:var(--muted)}
+.plan-price span{font-size:16px;font-weight:400;letter-spacing:-.02em;color:var(--muted)}
+.plan-btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:40px;border:1px solid var(--line);background:#fff;font-size:16px;box-shadow:0 1px 3px #0000000f}
+.plan-btn:hover{border-color:var(--ink)}
+.plan-btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan-btn-dark:hover{background:var(--blue);border-color:var(--blue)}
+.plan-list{list-style:none;margin:0;padding:18px 18px 12px}
+.plan-list li{display:flex;gap:12px;align-items:flex-start;font-size:16px;padding:7px 0;line-height:1.4}
+.plan-list li svg{width:17px;height:17px;flex-shrink:0;margin-top:2px}
+.plan-list li.dot:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ink);flex-shrink:0;margin:7px 5px 0}
+.plan-extra{border-top:1px solid var(--line);margin:4px 10px 0;padding-top:8px}
+.plan-extra .plan-list{padding:4px 8px 8px}
+.plan-extra-h{font-size:13px;text-transform:uppercase;letter-spacing:.02em;font-weight:500;margin:12px 8px 2px}
+.plan-note{font-size:13px;color:var(--muted);margin:4px 8px 14px}
+.plan-note a{border-bottom:1px solid currentColor;margin-left:4px}
+.addons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:28px;max-width:1180px}
+.addon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:start;border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.addon h3{font-size:24px;margin-bottom:8px}
+.addon p{font-size:15px;color:var(--muted);margin:0}
+.addon .addon-price{font-size:30px;font-weight:600;letter-spacing:-.05em;color:var(--ink);white-space:nowrap;text-align:right}
+.addon .addon-price span{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.addon .text-link{grid-column:1/-1;justify-self:start;font-size:16px}
+@media(max-width:900px){.plans,.addons{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.plan-head{padding:20px}.plan-badge{top:18px;right:18px}.plan-list{padding:14px 10px 8px}.plan-list li{font-size:15px}.addon{grid-template-columns:1fr;padding:20px}.addon .addon-price{text-align:left}}

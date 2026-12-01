@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Lead CRM demo · Northbank Finance (fictional)</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><img class="logo" src="./logo.svg" alt="Northbank Finance" width="140" height="28"><span class="crm">CRM</span></div>
+    <nav id="nav" class="nav" aria-label="Sections"></nav>
+    <div class="top-right">
+      <label class="as"><span>Viewing as</span><select id="role" aria-label="Viewing as"></select></label>
+      <button type="button" id="reset" class="btn btn-top">Reset demo</button>
+    </div>
+  </div>
+</header>
+<div class="demo-bar" role="note"><strong>Demo with made-up data.</strong> Northbank Finance is fictional. Try assigning, contacting and handing off leads, and switch who you're viewing as. Nothing is saved or sent anywhere, and a reload starts fresh. <a href="https://tresidder.nz/">Built by Tresidder</a></div>
+<main id="main" class="main"></main>
+<aside id="drawer" class="drawer" aria-labelledby="drawer-title" hidden></aside>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
