@@ -5,16 +5,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const COMMIT = 'f12fd7a';
+const COMMIT = '1cf3dad';
 const BASE = `https://raw.githubusercontent.com/sheepoce/tresidder.nz/${COMMIT}/`;
 const FILES = {
-  'site/index.html': '185fbe2f2cc72e5702cc31f8e6d8fab899e8ca47',
+  'site/index.html': '82e5d4acd4256e48991058b5db54f7b1df14b31b',
   'site/styles.css': 'ba4de819ead62f2b3acdaedebec65fe24ace91cb',
   'site/sitemap.xml': '0d4a94cf7b64b2d77cf9051eae6c28996a56d09c',
   'site/websites/index.html': '740a854569e1fdd9d3e3dda2f25b8ba3b4bfaae8',
   'site/portal-discovery/index.html': 'd233ad07eb9fc366cf01f5a594d61d038bbe3f1e',
   'site/work/taxspace.webp': '1904d7053c10f0b13984f7404f26f8f6159e8f1b',
-  'site/work/gibson-building.webp': '4921b6c475924b10061a4246efc091098d6c27c7',
   'site/work/eloanz.webp': 'dff820a67d79d08c4ff8a693c031c5612ac65d8c',
 };
 
