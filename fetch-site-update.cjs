@@ -5,14 +5,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const COMMIT = 'c688fcf76d756dde7b0644dc4c683fb9182e86e0';
+const COMMIT = '65edadebc3a106902da9d5a4a83d514d80e2e0e5';
 const BASE = `https://raw.githubusercontent.com/sheepoce/tresidder.nz/${COMMIT}/`;
 const FILES = {
-  'site/index.html': '03b523662f2cd484ecd96feca07d087baae04cdc',
-  'site/styles.css': 'ab3a21046f5d9ac0bea0d32160a3081b28429f19',
+  'site/index.html': '53b5d2b788efcfb7b8cc1f296e6349dbdc56913c',
+  'site/styles.css': '6baa1f58a1155bbd83fd58ddd9c4d34191a4305c',
   'site/sitemap.xml': '0d4a94cf7b64b2d77cf9051eae6c28996a56d09c',
-  'site/websites/index.html': 'b4ef9e22000c17020022b91624bec8fd5860a608',
-  'site/portal-discovery/index.html': '6ddb85d57aec99aeb71647235c575ac8b12201c3',
+  'site/websites/index.html': 'a932986780f7d0d2aa5aca601528e8f87763b1ea',
+  'site/portal-discovery/index.html': '447349652756ccaed755b1831238c15c560b6e48',
   'site/work/taxspace.webp': '1904d7053c10f0b13984f7404f26f8f6159e8f1b',
   'site/work/eloanz.webp': 'dff820a67d79d08c4ff8a693c031c5612ac65d8c',
   'site/work/tool-crm.webp': '545403f2531f171b3364a99c38d1763cfcfb0bf7',
