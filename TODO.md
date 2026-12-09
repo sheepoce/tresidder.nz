@@ -9,7 +9,7 @@
 - [ ] **Client logo wall.** Gather logo files (SVG preferred) and permission to show each one. Starting list: Real Wood, KBL, Trapeze Volant, TaxSpace, ELoanz, O2D. The CSP only allows images served from the site itself (`img-src 'self'`), so the logos need to be added to the site's own files.
 
 ## Before going live
-- [ ] Promote the preview deployment once Freddie approves.
+- [x] Promote the preview deployment once Freddie approves (done 10 Dec).
 - [ ] Add the full source to this repo (contact app, `package.json`, original images) so it becomes the source of truth.
 
 ## Demos (demo.tresidder.nz)
