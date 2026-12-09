@@ -16,3 +16,7 @@
 - Live: /crm/ (Northbank Finance), /tasks/ (Docket), /portal/ (Tidemark Testing). All fictional, in-memory, reset on reload.
 - Served by the Cloudflare Worker `tresidder-demos` from `demos/` at the commit in its `COMMIT` binding. To update: push, then change `COMMIT` in the Worker settings. Bump `?v=` on asset links in the demo HTML when CSS or JS changes.
 - Homepage "Tools I've built" section links to them. Screenshots: site/work/tool-*.webp.
+
+## Live
+- 10 Dec 2026: site update deployed to production (dpl_CJdQazfCmuvnApMUY5aJzzAEwwjw, files pinned to c688fcf).
+- Rollback: promote the previous production deployment dpl_bc9YZ4BS6Wd33pqqyex32oNbWtNh in Vercel.
