@@ -215,3 +215,36 @@ html{scroll-padding-top:calc(var(--header-height) + var(--header-gap) + env(safe
   .hero-lede{font-size:17px}
   .hero-work figcaption{font-size:13px}
 }
+
+/* One-sentence form, trade pages, footer links and small fixes (preview, Dec 2026). */
+.sentence-form .sentence{font-size:clamp(22px,2vw,30px);line-height:1.75;letter-spacing:-.035em;margin:10px 0 0}
+.sentence-form input,.sentence-form select{display:inline;width:calc(var(--chars,14) * .55em);min-width:7em;max-width:100%;font:inherit;letter-spacing:inherit;color:#fff;background:transparent;border:0;border-bottom:2px solid #ffffffb3;border-radius:0;padding:0 2px 2px;margin:0 2px}
+.sentence-form input.wide{min-width:12em}
+.sentence-form select{width:auto;min-width:0;cursor:pointer;appearance:none;padding-right:4px}
+.sentence-form select option{color:var(--ink)}
+.sentence-form input::placeholder{color:#ffffff8c;opacity:1}
+.sentence-form input:focus-visible,.sentence-form select:focus-visible{outline:none;border-bottom-color:#fff;background:#ffffff1a}
+.contact-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-status{font-size:15px;margin:16px 0 0;min-height:1.4em}
+.form-status.is-error{color:#ffe4cc}
+.draft-actions{display:flex;flex-wrap:wrap;gap:12px}
+.draft-actions .copy-button{display:inline-flex;align-items:center}
+#draft-text{margin-top:8px;font-size:14px}
+.offer-body .offer-trades{font-size:15px;margin:18px 0 0;max-width:none}
+.offer-trades a{border-bottom:1px solid currentColor}
+.footer-top{justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 22px}
+.footer-links a{border-bottom:0}
+.footer-links a:hover{color:var(--blue)}
+.trade-work{padding-top:20px}
+.trade-work-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:50px;align-items:center;border-top:1px solid var(--line);padding-top:30px}
+.trade-work-grid img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.trade-work-grid h2{margin-bottom:12px}
+.trade-work-grid p{font-size:18px;color:var(--muted)}
+.trade-work .more-work{margin-top:18px}
+@media(max-width:700px){
+  .sentence-form .sentence{font-size:21px;line-height:1.8}
+  .sentence-form input.wide,.sentence-form input[type=email]{width:100%;min-width:0;margin:4px 0}
+  .trade-work-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .footer-top{flex-direction:column;align-items:flex-start}
+}
