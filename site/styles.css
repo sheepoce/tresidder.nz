@@ -194,7 +194,7 @@ html{scroll-padding-top:calc(var(--header-height) + var(--header-gap) + env(safe
 .contact-copy .text-line a{border-bottom:1px solid #ffffff80}
 /* Results on work cards */
 .work-result{border-left:3px solid var(--blue);padding:2px 0 2px 14px;margin:0 0 22px}
-.work-result-figure{font-size:clamp(34px,3vw,48px);font-weight:500;letter-spacing:-.06em;line-height:1;margin:0 0 6px;color:var(--ink)}
+.work-details .work-result-figure{font-size:clamp(34px,3vw,48px);font-weight:500;letter-spacing:-.06em;line-height:1;margin:0 0 6px;color:var(--ink)}
 .work-details .work-result-label{font-size:14px;color:var(--muted);margin:0}
 .work-details .sample-tag{display:inline-block;margin:10px 0 0;font-size:11px;letter-spacing:.02em;text-transform:uppercase;color:#c2410c;border:1px dashed #c2410c;background:#fff7ed;border-radius:4px;padding:2px 7px}
 .work-result.is-sample{border-left-color:#c2410c}
