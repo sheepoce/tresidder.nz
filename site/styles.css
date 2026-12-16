@@ -351,3 +351,65 @@ html{scroll-padding-top:calc(var(--header-height) + var(--header-gap) + env(safe
 .work-logo a{display:inline-block;line-height:0}
 .work-logo a:hover img{opacity:.8}
 .trade-work-grid .work-shot img{aspect-ratio:auto}
+
+/* Dropdowns: offers, FAQ, menu and the form select share one look (Dec 2026). */
+/* Open and close icon: a ring with a plus that turns into a cross */
+.toggle{width:36px;height:36px;border:1px solid currentColor;border-radius:50%;position:relative;flex-shrink:0;transition:transform .25s cubic-bezier(.2,0,.2,1),background .2s,color .2s,border-color .2s}
+.toggle:before,.toggle:after{content:'';position:absolute;top:50%;left:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.toggle:after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open]>summary .toggle{transform:rotate(45deg)}
+details[open]>summary .toggle:after{transform:translate(-50%,-50%) rotate(90deg)}
+summary:hover .toggle{background:var(--ink);border-color:var(--ink);color:#fff}
+details[open]>summary:hover .toggle{background:#fff;border-color:#fff;color:var(--blue)}
+
+/* Offers accordion */
+.offer>summary{grid-template-columns:var(--number-width) minmax(0,1fr) 36px}
+.offer{transition:border-radius .2s}
+.offer[open]{border-radius:var(--r-md);overflow:hidden}
+.offer:not([open])>summary:hover{background:var(--soft)}
+.offer>summary{transition:background .2s}
+
+/* FAQ: separate cards */
+.faq-list{display:grid;gap:10px;align-content:start}
+.faq-list details,.faq-list details:first-child{border:1px solid var(--line);border-radius:var(--r-md);background:#fff;transition:background .2s,border-color .2s}
+.faq-list details:hover{border-color:#c5c5ca}
+.faq-list details[open]{background:var(--soft);border-color:var(--soft)}
+.faq-list summary{padding:18px 20px 18px 24px;font-size:19px;font-weight:500;letter-spacing:-.03em;min-height:72px;border-radius:var(--r-md)}
+.faq-list summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.faq-list details[open] summary .toggle{background:var(--ink);border-color:var(--ink);color:#fff}
+.faq-list p{padding:0 72px 0 24px;margin:0 0 24px;max-width:none}
+
+/* Menu on tablets and phones */
+.site-menu>summary{gap:10px}
+.site-menu>summary:after{content:'';width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.site-menu[open]>summary:after{transform:translateY(2px) rotate(-135deg)}
+.site-menu>nav{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 16px 40px #0000001f;padding:8px;gap:2px;min-width:240px;top:56px}
+.site-menu nav a{font-size:18px;letter-spacing:-.03em;padding:12px 14px;border-radius:var(--r-sm);transition:background .15s,color .15s}
+.site-menu nav a:hover{background:var(--soft);text-decoration:none}
+.site-menu nav a:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.site-menu[open]>nav{animation:menu-in .18s cubic-bezier(.2,0,.2,1)}
+@keyframes menu-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* Form select: chevron and a styled list where the browser allows it */
+.select-wrap{position:relative;display:inline-block}
+.select-wrap:after{content:'';position:absolute;right:6px;top:50%;width:8px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sentence-form .select-wrap select{padding-right:26px}
+.sentence-form select:hover{border-bottom-color:#fff}
+@supports (appearance:base-select){
+  .sentence-form select,.sentence-form select::picker(select){appearance:base-select}
+  .sentence-form select::picker-icon{display:none}
+  .sentence-form select::picker(select){margin-top:8px;border:1px solid var(--line);border-radius:var(--r-md);padding:6px;background:#fff;color:var(--ink);box-shadow:0 16px 40px #0000002e;font-size:17px;letter-spacing:-.02em;line-height:1.3}
+  .sentence-form select option{padding:11px 14px;border-radius:var(--r-sm);color:var(--ink);cursor:pointer}
+  .sentence-form select option::checkmark{display:none}
+  .sentence-form select option:hover,.sentence-form select option:focus-visible{background:var(--soft);outline:none}
+  .sentence-form select option:checked{background:var(--tint);color:var(--blue)}
+}
+
+@media(max-width:700px){
+  .toggle{width:32px;height:32px}
+  .offer>summary{grid-template-columns:var(--number-width) minmax(0,1fr) 32px}
+  .faq-list summary{font-size:17px;padding:16px 16px 16px 18px;min-height:64px}
+  .faq-list p{padding:0 18px;font-size:15px}
+  .site-menu>nav{min-width:min(240px,calc(100vw - 70px))}
+}
+@media(prefers-reduced-motion:reduce){.toggle,.site-menu>summary:after{transition:none}.site-menu[open]>nav{animation:none}}
