@@ -14,4 +14,5 @@ Contact: freddie@tresidder.nz, 022 616 4147. Based in Auckland.
 - [Websites for builders](https://tresidder.nz/websites-for-builders/)
 - [Websites for contractors](https://tresidder.nz/websites-for-contractors/)
 - [Websites for accountants](https://tresidder.nz/websites-for-accountants/)
+- [Guides](https://tresidder.nz/guides/): plain answers on website timing, Wix vs custom, Facebook pages and AI answers
 - [Portal discovery](https://tresidder.nz/portal-discovery/): fixed-price planning for custom tools
