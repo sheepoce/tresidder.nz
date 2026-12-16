@@ -421,4 +421,4 @@ details[open]>summary:hover .toggle{background:#fff;border-color:#fff;color:var(
 .cost-table thead th{font-size:14px;font-weight:500;color:var(--ink);border-top:0}
 .cost-table tbody th{color:var(--ink);font-weight:500;min-width:140px}
 .cost-table td:nth-child(2){white-space:nowrap;color:var(--blue);font-weight:500}
-@media(max-width:700px){.cost-table thead{display:none}.cost-table,.cost-table tbody,.cost-table tr,.cost-table th,.cost-table td{display:block;width:100%}.cost-table tr{border-top:1px solid var(--line);padding:12px 0}.cost-table th,.cost-table td{border:0;padding:2px 0}.cost-table td:nth-child(2){white-space:normal}}
+@media(max-width:700px){.cost-table thead{display:none}.cost-table caption{display:block;width:100%}.cost-table,.cost-table tbody,.cost-table tr,.cost-table th,.cost-table td{display:block;width:100%}.cost-table tr{border-top:1px solid var(--line);padding:12px 0}.cost-table th,.cost-table td{border:0;padding:2px 0}.cost-table td:nth-child(2){white-space:normal}}
