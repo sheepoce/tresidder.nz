@@ -265,3 +265,74 @@ html{scroll-padding-top:calc(var(--header-height) + var(--header-gap) + env(safe
 .work-logo .logo-kbl{height:76px}
 .work-logo .logo-trapeze{height:84px;border-radius:8px}
 @media(max-width:700px){.work-details .work-logo{min-height:70px}.work-logo .logo-taxspace{height:34px}.work-logo .logo-eloanz{height:29px}.work-logo .logo-real-wood{height:54px}.work-logo .logo-kbl{height:66px}.work-logo .logo-trapeze{height:70px}}
+
+/* One design system (Dec 2026 coherence pass).
+   Radius: 8px small, 14px media and panels, pill buttons.
+   Type: display 400; h2 and h3 500; lead 19px muted; body 16px; small 14px muted.
+   Colour: ink, muted and blue only; blue marks actions and results. */
+:root{--r-sm:8px;--r-md:14px;--pill:999px;--tint:#eef2ff;--fs-lead:19px;--fs-body:16px;--fs-small:14px}
+
+/* Section headings: same layout everywhere, pricing included */
+.pricing .section-heading{margin-bottom:45px}
+.work-intro{font-size:var(--fs-lead)}
+
+/* Screenshots and media share one frame */
+.work-card>img,.hero-work img,.trade-work-grid img{border:1px solid var(--line);border-radius:var(--r-md);box-shadow:none}
+.hero-work img{box-shadow:0 12px 32px #00000014}
+.work-card{border-top:0;padding-top:0}
+
+/* Card text */
+.work-details{padding-top:22px}
+.work-details p{font-size:var(--fs-body);line-height:1.45}
+.work-details .work-logo{min-height:76px;margin-bottom:12px}
+
+/* Results: tinted panel, big blue figure */
+.work-result{border:0;background:var(--tint);border-radius:var(--r-md);padding:22px 24px;margin:0 0 22px}
+.work-details .work-result-figure{font-size:clamp(56px,5.4vw,88px);font-weight:500;letter-spacing:-.065em;line-height:.9;color:var(--blue);margin:0 0 10px}
+.work-details .work-result-label{font-size:17px;line-height:1.35;color:var(--ink);margin:0}
+
+/* Buttons: one pill style, two sizes */
+.cta-button,.header-cta,.price-btn,.button,.copy-button{border-radius:var(--pill);font-size:17px;letter-spacing:-.02em;min-height:48px;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.header-cta{min-height:44px;padding:0 22px;font-size:16px}
+.price-btn{display:flex;width:100%;background:var(--blue);color:#fff;margin-bottom:16px}
+.price-btn:hover{background:#0f37c4}
+.price-btn-light{background:#fff;color:var(--ink)}
+.price-btn-light:hover{background:#e7edff;color:var(--ink)}
+
+/* Pricing cards and add-ons match the rest of the site */
+.price-cards,.price-addons{max-width:none;margin-inline:0}
+.price-card{border-radius:var(--r-md);padding:28px 28px 26px}
+.price-card h3{font-size:28px;letter-spacing:-.05em;margin-bottom:8px}
+.price-for{font-size:var(--fs-small)}
+.price-amount{font-size:clamp(40px,3.4vw,56px);margin-bottom:18px}
+.price-list li{font-size:15px}
+.price-split .price-list li{font-size:14px}
+.price-badge{border-radius:var(--pill);font-size:12px;top:26px;right:26px}
+.price-addons{border-radius:var(--r-md);margin-top:18px}
+.price-addon{padding:20px 28px}
+.price-addon-top h3{font-size:22px}
+.price-addon-price{font-weight:500}
+.price-addon>p{font-size:var(--fs-small)}
+.pricing .price-note{text-align:left;max-width:none;font-size:var(--fs-small);margin-top:18px}
+
+/* Text Freddie line: same everywhere, left aligned */
+.text-freddie p{font-size:15px}
+.text-freddie span:not(.avatar){font-weight:500}
+.text-freddie-center{justify-content:flex-start;margin:22px 0 0}
+
+/* Offer list, process and FAQ use the same small and lead sizes */
+.offer li{font-size:15px}
+.process-grid p,.faq-list p{font-size:var(--fs-body)}
+.vision>div>p,.prose p,.prose li,.trade-work-grid p{font-size:18px}
+
+@media(max-width:900px){.price-cards,.price-addons{max-width:none}}
+@media(max-width:700px){
+  .work-result{padding:18px 20px}
+  .work-details .work-result-figure{font-size:58px}
+  .work-details .work-result-label{font-size:16px}
+  .work-details .work-logo{min-height:64px}
+  .price-card{padding:22px 20px}
+  .price-addon{padding:18px 20px}
+  .cta-button{width:100%}
+  .vision>div>p,.prose p,.prose li,.trade-work-grid p,.work-intro{font-size:16px}
+}
