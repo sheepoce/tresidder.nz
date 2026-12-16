@@ -336,3 +336,6 @@ html{scroll-padding-top:calc(var(--header-height) + var(--header-gap) + env(safe
   .cta-button{width:100%}
   .vision>div>p,.prose p,.prose li,.trade-work-grid p,.work-intro{font-size:16px}
 }
+.work-logo .logo-kbl{height:64px}
+.work-logo .logo-trapeze{height:76px}
+@media(max-width:700px){.work-logo .logo-kbl{height:56px}.work-logo .logo-trapeze{height:64px}}
