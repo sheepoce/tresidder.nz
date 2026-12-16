@@ -341,3 +341,13 @@ html{scroll-padding-top:calc(var(--header-height) + var(--header-gap) + env(safe
 @media(max-width:700px){.work-logo .logo-kbl{height:56px}.work-logo .logo-trapeze{height:64px}}
 @media(max-width:700px){.header-cta{min-height:40px;padding:0 16px;font-size:14px}}
 .brief-note,.contact-copy .location{font-size:15px}
+
+/* Clickable screenshots */
+.work-shot{display:block;border-radius:var(--r-md)}
+.work-shot img{transition:transform .25s,box-shadow .25s,border-color .25s}
+.work-shot:hover img{transform:translateY(-4px);box-shadow:0 12px 32px #00000014;border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.work-shot:hover img{transform:none}}
+.work-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md)}
+.work-logo a{display:inline-block;line-height:0}
+.work-logo a:hover img{opacity:.8}
+.trade-work-grid .work-shot img{aspect-ratio:auto}
