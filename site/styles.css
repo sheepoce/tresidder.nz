@@ -413,3 +413,12 @@ details[open]>summary:hover .toggle{background:#fff;border-color:#fff;color:var(
   .site-menu>nav{min-width:min(240px,calc(100vw - 70px))}
 }
 @media(prefers-reduced-motion:reduce){.toggle,.site-menu>summary:after{transition:none}.site-menu[open]>nav{animation:none}}
+/* Cost table (website cost page) */
+.cost-table-wrap{overflow-x:auto;margin:0 0 22px}
+.cost-table{width:100%;border-collapse:collapse;font-size:16px;color:var(--muted)}
+.cost-table caption{text-align:left;font-size:14px;padding-bottom:10px;caption-side:top}
+.cost-table th,.cost-table td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-top:1px solid var(--line)}
+.cost-table thead th{font-size:14px;font-weight:500;color:var(--ink);border-top:0}
+.cost-table tbody th{color:var(--ink);font-weight:500;min-width:140px}
+.cost-table td:nth-child(2){white-space:nowrap;color:var(--blue);font-weight:500}
+@media(max-width:700px){.cost-table thead{display:none}.cost-table,.cost-table tbody,.cost-table tr,.cost-table th,.cost-table td{display:block;width:100%}.cost-table tr{border-top:1px solid var(--line);padding:12px 0}.cost-table th,.cost-table td{border:0;padding:2px 0}.cost-table td:nth-child(2){white-space:normal}}
