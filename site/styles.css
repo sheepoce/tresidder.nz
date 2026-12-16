@@ -431,3 +431,12 @@ details[open]>summary:hover .toggle{background:#fff;border-color:#fff;color:var(
 .prose .guide-list{padding-left:0}
 .compare-table td:nth-child(2){color:var(--muted);font-weight:400;white-space:normal}
 @media(max-width:700px){.compare-table td::before{content:attr(data-label) ": ";color:var(--ink);font-weight:500}.compare-table td{padding:3px 0}}
+/* Client quote under the featured work */
+.work-quote{margin:0 0 56px;padding:36px 40px;background:var(--tint);border-radius:var(--r-md);border-left:4px solid var(--blue)}
+.work-quote blockquote{margin:0}
+.work-quote blockquote p{margin:0;font-size:clamp(20px,2vw,26px);line-height:1.4;letter-spacing:-.01em;color:var(--ink);max-width:62ch}
+.work-quote blockquote p:before{content:"\201C"}
+.work-quote blockquote p:after{content:"\201D"}
+.work-quote figcaption{margin-top:18px;font-size:var(--fs-small);color:var(--muted)}
+.work-quote-name{color:var(--ink);font-weight:700}
+@media(max-width:700px){.work-quote{padding:24px 22px;margin-bottom:40px}.work-quote blockquote p{font-size:19px}}
