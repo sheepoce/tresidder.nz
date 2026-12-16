@@ -428,3 +428,6 @@ details[open]>summary:hover .toggle{background:#fff;border-color:#fff;color:var(
 .guide-list li{padding:14px 0;border-top:1px solid var(--line)}
 .guide-list a strong{color:var(--ink);font-weight:500}
 .faq-more{margin-top:24px}
+.prose .guide-list{padding-left:0}
+.compare-table td:nth-child(2){color:var(--muted);font-weight:400;white-space:normal}
+@media(max-width:700px){.compare-table td::before{content:attr(data-label) ": ";color:var(--ink);font-weight:500}.compare-table td{padding:3px 0}}
