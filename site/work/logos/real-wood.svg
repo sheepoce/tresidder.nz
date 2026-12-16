@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-label="Real Wood Homes">
+  <title>Real Wood Homes</title>
+  <g fill="#111111">
+    <g transform="translate(10, 14) scale(0.4)">
+      <polygon points="104,615 156,615 156,326 104,400"/>
+      <polygon points="174,615 226,615 226,227 174,301"/>
+      <polygon points="244,615 296,615 296,128 244,201"/>
+      <polygon points="314,615 366,615 366,102 340,65 314,102"/>
+      <polygon points="384,615 436,615 436,201 384,128"/>
+      <polygon points="454,615 506,615 506,301 454,227"/>
+      <polygon points="524,615 576,615 576,400 524,326"/>
+    </g>
+    <text x="260" y="152" font-size="72" font-weight="900" letter-spacing="-1" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif">REALWOOD</text>
+    <text x="260" y="190" font-size="30" font-weight="400" letter-spacing="12" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif">HOMES</text>
+  </g>
+</svg>

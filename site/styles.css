@@ -255,3 +255,13 @@ html{scroll-padding-top:calc(var(--header-height) + var(--header-gap) + env(safe
 .work-details .work-result-label{font-size:16px;color:var(--ink);margin:0}
 .work-details .work-result-note{font-size:12px;color:var(--muted);margin:4px 0 0}
 @media(max-width:700px){.work-featured{grid-template-columns:minmax(0,1fr);margin-bottom:38px}}
+
+/* Client logos on work cards */
+.work-details .work-logo{margin:0 0 14px;line-height:0;display:flex;align-items:center;min-height:84px}
+.work-logo img{display:block;width:auto;max-width:100%}
+.work-logo .logo-taxspace{height:40px}
+.work-logo .logo-eloanz{height:34px}
+.work-logo .logo-real-wood{height:62px;margin-left:-4px}
+.work-logo .logo-kbl{height:76px}
+.work-logo .logo-trapeze{height:84px;border-radius:8px}
+@media(max-width:700px){.work-details .work-logo{min-height:70px}.work-logo .logo-taxspace{height:34px}.work-logo .logo-eloanz{height:29px}.work-logo .logo-real-wood{height:54px}.work-logo .logo-kbl{height:66px}.work-logo .logo-trapeze{height:70px}}
